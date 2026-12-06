@@ -9,10 +9,6 @@
   },
   {
     "$type": "StringLiteralType",
-    "value": "Astronomer.Astro"
-  },
-  {
-    "$type": "StringLiteralType",
     "value": "Commvault.ContentStore"
   },
   {
@@ -30,6 +26,10 @@
   {
     "$type": "StringLiteralType",
     "value": "Informatica.DataManagement"
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "Kore.AgentPlatform"
   },
   {
     "$type": "StringLiteralType",
@@ -433,6 +433,10 @@
   },
   {
     "$type": "StringLiteralType",
+    "value": "Microsoft.DigitalAssets"
+  },
+  {
+    "$type": "StringLiteralType",
     "value": "Microsoft.DigitalTwins"
   },
   {
@@ -773,6 +777,10 @@
   },
   {
     "$type": "StringLiteralType",
+    "value": "Microsoft.NetworkSecurity"
+  },
+  {
+    "$type": "StringLiteralType",
     "value": "Microsoft.NotificationHubs"
   },
   {
@@ -898,6 +906,10 @@
   {
     "$type": "StringLiteralType",
     "value": "Microsoft.Resources"
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "Microsoft.SaaS"
   },
   {
     "$type": "StringLiteralType",
@@ -1078,6 +1090,10 @@
   {
     "$type": "StringLiteralType",
     "value": "Microsoft.Widget"
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "Microsoft.Windows365"
   },
   {
     "$type": "StringLiteralType",
@@ -2003,13 +2019,25 @@
       },
       {
         "$ref": "#/285"
+      },
+      {
+        "$ref": "#/286"
+      },
+      {
+        "$ref": "#/287"
+      },
+      {
+        "$ref": "#/288"
+      },
+      {
+        "$ref": "#/289"
       }
     ]
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/286"
+      "$ref": "#/290"
     }
   },
   {
@@ -2018,7 +2046,7 @@
     "properties": {
       "providers": {
         "type": {
-          "$ref": "#/287"
+          "$ref": "#/291"
         },
         "flags": 0,
         "description": "The Azure provider namespaces to register for the az extension."
