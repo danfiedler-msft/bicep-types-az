@@ -1,11 +1,11 @@
 [
   {
-    "$type": "StringLiteralType",
-    "value": "default"
+    "$type": "StringType",
+    "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
   },
   {
     "$type": "StringLiteralType",
-    "value": "Microsoft.EdgeOperator/systemReadiness"
+    "value": "Microsoft.EdgeOperator/logCollections"
   },
   {
     "$type": "StringType"
@@ -16,7 +16,7 @@
   },
   {
     "$type": "ObjectType",
-    "name": "Microsoft.EdgeOperator/systemReadiness",
+    "name": "Microsoft.EdgeOperator/logCollections",
     "properties": {
       "id": {
         "type": {
@@ -55,7 +55,7 @@
       },
       "systemData": {
         "type": {
-          "$ref": "#/11"
+          "$ref": "#/20"
         },
         "flags": 2,
         "description": "Azure Resource Manager metadata containing createdBy and modifiedBy information."
@@ -64,70 +64,237 @@
   },
   {
     "$type": "ObjectType",
-    "name": "SystemReadinessProperties",
+    "name": "LogCollectionProperties",
     "properties": {
-      "systemReady": {
-        "type": {
-          "$ref": "#/6"
-        },
-        "flags": 3,
-        "description": "Indicates whether the system is ready. `true` when every readiness category has reported 100 percent."
-      },
-      "categories": {
+      "provisioningState": {
         "type": {
           "$ref": "#/10"
         },
-        "flags": 3,
-        "description": "The readiness state reported for each provider-defined category."
-      }
-    }
-  },
-  {
-    "$type": "BooleanType"
-  },
-  {
-    "$type": "ObjectType",
-    "name": "SystemReadinessCategory",
-    "properties": {
-      "categoryName": {
+        "flags": 2,
+        "description": "The provisioning state derived from the log collection service's job state."
+      },
+      "jobStartTime": {
         "type": {
           "$ref": "#/2"
         },
-        "flags": 1,
-        "description": "The provider-defined name of the readiness category (for example, `services`, `diagnostics`, `identity`, `networking`). Categories may be added, renamed, or removed without an API-version change and must be treated as an open string."
+        "flags": 2,
+        "description": "The job start time in UTC, when available."
       },
-      "readinessPercentage": {
+      "jobEndTime": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/2"
         },
-        "flags": 1,
-        "description": "The readiness percentage reported by the category, from 0 (not ready) to 100 (fully ready)."
+        "flags": 2,
+        "description": "The job completion time in UTC, when available."
       },
-      "errorMessageDetails": {
+      "collectionStartTime": {
         "type": {
-          "$ref": "#/9"
+          "$ref": "#/2"
         },
-        "flags": 1,
-        "description": "The error messages reported for the category. The list is empty when no specific errors are available."
+        "flags": 2,
+        "description": "The collection start time in UTC, when available in job history."
+      },
+      "collectionEndTime": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The collection completion time in UTC, when available in job history."
+      },
+      "logRangeStartTime": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The requested start of the log time range in UTC, when available in job history."
+      },
+      "logRangeEndTime": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The requested end of the log time range in UTC, when available in job history."
+      },
+      "jobType": {
+        "type": {
+          "$ref": "#/13"
+        },
+        "flags": 2,
+        "description": "The job type, when available in job history."
+      },
+      "storageKind": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 2,
+        "description": "Where the collected logs are delivered, when available in job history."
+      },
+      "saveToPath": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The absolute UNC path to the destination file share where the collected logs\nare saved, for example `\\\\fileserver\\share\\logs`.\nPresent only when storageKind is FileShare."
+      },
+      "reason": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "A free-text description of why the job ran, when available in job history."
+      },
+      "error": {
+        "type": {
+          "$ref": "#/17"
+        },
+        "flags": 2,
+        "description": "The error details associated with the job. Omitted when the service reports no error."
+      },
+      "uploadDetails": {
+        "type": {
+          "$ref": "#/18"
+        },
+        "flags": 2,
+        "description": "The upload details associated with the job. Omitted when the service reports no upload details."
       }
     }
   },
   {
-    "$type": "IntegerType",
-    "minValue": 0,
-    "maxValue": 100
+    "$type": "StringLiteralType",
+    "value": "Succeeded"
   },
   {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/2"
+    "$type": "StringLiteralType",
+    "value": "Failed"
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "Canceled"
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "Running"
+  },
+  {
+    "$type": "UnionType",
+    "elements": [
+      {
+        "$ref": "#/6"
+      },
+      {
+        "$ref": "#/7"
+      },
+      {
+        "$ref": "#/8"
+      },
+      {
+        "$ref": "#/9"
+      },
+      {
+        "$ref": "#/2"
+      }
+    ]
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "OnDemand"
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "Scheduled"
+  },
+  {
+    "$type": "UnionType",
+    "elements": [
+      {
+        "$ref": "#/11"
+      },
+      {
+        "$ref": "#/12"
+      },
+      {
+        "$ref": "#/2"
+      }
+    ]
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "Azure"
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "FileShare"
+  },
+  {
+    "$type": "UnionType",
+    "elements": [
+      {
+        "$ref": "#/14"
+      },
+      {
+        "$ref": "#/15"
+      },
+      {
+        "$ref": "#/2"
+      }
+    ]
+  },
+  {
+    "$type": "ObjectType",
+    "name": "LogCollectionErrorDetails",
+    "properties": {
+      "code": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The service-defined error code. Omitted when no code is available."
+      },
+      "message": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The error message. Omitted when no message is available."
+      }
     }
   },
   {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/7"
+    "$type": "ObjectType",
+    "name": "LogCollectionUploadDetails",
+    "properties": {
+      "uploadStartTime": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The upload start time in UTC. Omitted when unavailable."
+      },
+      "uploadSizeInMb": {
+        "type": {
+          "$ref": "#/19"
+        },
+        "flags": 2,
+        "description": "The size in megabytes of the collected logs, as reported by the log collection service."
+      },
+      "uploadNumberOfFiles": {
+        "type": {
+          "$ref": "#/19"
+        },
+        "flags": 2,
+        "description": "The number of collected log files, as reported by the log collection service."
+      },
+      "uploadDirectory": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The directory containing the uploaded logs. Omitted when unavailable."
+      }
     }
+  },
+  {
+    "$type": "IntegerType"
   },
   {
     "$type": "ObjectType",
@@ -142,7 +309,7 @@
       },
       "createdByType": {
         "type": {
-          "$ref": "#/16"
+          "$ref": "#/25"
         },
         "flags": 0,
         "description": "The type of identity that created the resource."
@@ -163,7 +330,7 @@
       },
       "lastModifiedByType": {
         "type": {
-          "$ref": "#/21"
+          "$ref": "#/30"
         },
         "flags": 0,
         "description": "The type of identity that last modified the resource."
@@ -197,16 +364,16 @@
     "$type": "UnionType",
     "elements": [
       {
-        "$ref": "#/12"
+        "$ref": "#/21"
       },
       {
-        "$ref": "#/13"
+        "$ref": "#/22"
       },
       {
-        "$ref": "#/14"
+        "$ref": "#/23"
       },
       {
-        "$ref": "#/15"
+        "$ref": "#/24"
       },
       {
         "$ref": "#/2"
@@ -233,16 +400,16 @@
     "$type": "UnionType",
     "elements": [
       {
-        "$ref": "#/17"
+        "$ref": "#/26"
       },
       {
-        "$ref": "#/18"
+        "$ref": "#/27"
       },
       {
-        "$ref": "#/19"
+        "$ref": "#/28"
       },
       {
-        "$ref": "#/20"
+        "$ref": "#/29"
       },
       {
         "$ref": "#/2"
@@ -251,11 +418,133 @@
   },
   {
     "$type": "ResourceType",
-    "name": "Microsoft.EdgeOperator/systemReadiness@2026-06-01-preview",
+    "name": "Microsoft.EdgeOperator/logCollections@2026-06-01-preview",
     "body": {
       "$ref": "#/4"
     },
     "readableScopes": 4,
     "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
+    "name": "CollectLogsRequest",
+    "properties": {
+      "logRangeStartTime": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The start of the log collection time range, in UTC."
+      },
+      "logRangeEndTime": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The end of the log collection time range, in UTC. Must be later than logRangeStartTime."
+      },
+      "filterRoles": {
+        "type": {
+          "$ref": "#/33"
+        },
+        "flags": 0,
+        "description": "The roles to collect logs from. Omit to use the service's default role selection."
+      }
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/2"
+    }
+  },
+  {
+    "$type": "AnyType"
+  },
+  {
+    "$type": "ResourceFunctionType",
+    "name": "collectLogs",
+    "resourceType": "Microsoft.EdgeOperator",
+    "apiVersion": "2026-06-01-preview",
+    "output": {
+      "$ref": "#/34"
+    },
+    "input": {
+      "$ref": "#/32"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "CollectLogsIndirectRequest",
+    "properties": {
+      "logRangeStartTime": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The start of the log collection time range, in UTC."
+      },
+      "logRangeEndTime": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The end of the log collection time range, in UTC. Must be later than logRangeStartTime."
+      },
+      "saveToPath": {
+        "type": {
+          "$ref": "#/37"
+        },
+        "flags": 1,
+        "description": "The absolute UNC path to the destination file share where the collected logs\nare saved, for example `\\\\fileserver\\share\\logs`.\nThe destination must be accessible to the log-collection backend."
+      },
+      "userName": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "The user name used to access the destination path, when authentication is required."
+      },
+      "userPassword": {
+        "type": {
+          "$ref": "#/38"
+        },
+        "flags": 0,
+        "description": "The password used to access the destination path, when authentication is required."
+      },
+      "filterRoles": {
+        "type": {
+          "$ref": "#/39"
+        },
+        "flags": 0,
+        "description": "The roles to collect logs from. Omit to use the service's default role selection."
+      }
+    }
+  },
+  {
+    "$type": "StringType",
+    "minLength": 1
+  },
+  {
+    "$type": "StringType",
+    "sensitive": true
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/2"
+    }
+  },
+  {
+    "$type": "ResourceFunctionType",
+    "name": "collectLogsIndirect",
+    "resourceType": "Microsoft.EdgeOperator",
+    "apiVersion": "2026-06-01-preview",
+    "output": {
+      "$ref": "#/34"
+    },
+    "input": {
+      "$ref": "#/36"
+    }
   }
 ]
